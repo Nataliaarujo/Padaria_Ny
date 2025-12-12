@@ -1,0 +1,12 @@
+package com.javaNaty.padaria.infrastructure.repository;
+
+import com.javaNaty.padaria.infrastructure.entitys.Padaria;
+import org.springframework.data.mongodb.repository.MongoRepository;
+
+import java.util.List;
+
+public interface PadariaRepository extends MongoRepository<Padaria, Integer> {
+    List<Padaria> findAllById(List<String> produtosIds);
+
+    List<Padaria> findAllByIdIn(List<String> ids);
+}
